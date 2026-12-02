@@ -1,6 +1,6 @@
 #!/bin/zsh
 # =============================================================================
-# Finder PDF ツール インストーラ（macOS 用）
+# 右クリックPDF変換ツール インストーラ（macOS 用）
 #
 # Finder で PDF を右クリック →「クイックアクション」に次の 3 つを追加します。
 #   ・PDFを圧縮               標準150dpi／高画質300dpi／最小72dpi
@@ -1002,12 +1002,12 @@ __SELFTEST_ZSH__
 # -----------------------------------------------------------------------------
 UNINSTALL_BODY=$(cat <<'__UNINSTALL_ZSH__'
 #!/bin/zsh
-# Finder PDF ツールのアンインストール
+# 右クリックPDF変換ツールのアンインストール
 #   このツールが作ったクイックアクション（目印のあるもの）と本体・記録ファイルを消します。
 #   ~/Library/Services にある他のワークフローには触れません。
 emulate -R zsh
 #@CONFIG@
-print "Finder PDF ツールをアンインストールします。"
+print "右クリックPDF変換ツールをアンインストールします。"
 for name in $WF_NAMES; do
   wf="$SERVICES_DIR/$name.workflow"
   [[ -e $wf ]] || continue
@@ -1041,7 +1041,7 @@ xml_escape() { local s=$1; s=${s//&/&amp;}; s=${s//</&lt;}; s=${s//>/&gt;}; prin
 # 本体が見つからない・途中で落ちたときだけ、ここで日本語のダイアログを出す
 workflow_command() { # <サブコマンド>
   cat <<EOF
-# $MARKER : Finder PDF ツールのインストーラが作ったワークフローです。
+# $MARKER : 右クリックPDF変換ツールのインストーラが作ったワークフローです。
 # 処理の本体は ~/Library/Application Support/FinderPDFTools/pdftools.zsh にあります。
 /bin/zsh "\$HOME/Library/Application Support/FinderPDFTools/pdftools.zsh" $1 "\$@" || /usr/bin/osascript -e 'on run argv' -e 'activate' -e 'display dialog (item 2 of argv) with title (item 1 of argv) buttons {"OK"} default button 1 with icon stop' -e 'end run' "PDFツール" "PDFツールが途中で止まりました。インストーラをもう一度実行してから、やり直してください。記録ファイル：~/Library/Logs/FinderPDFTools.log" >/dev/null 2>&1
 exit 0
@@ -1326,7 +1326,7 @@ die() { print -r -- "エラー: $*" >&2; exit 1 }
 do_install() {
   local name wf tmp i d gs="" qpdf=""
   local -a conflicts=()
-  print "Finder PDF ツールをインストールします。"
+  print "右クリックPDF変換ツールをインストールします。"
   [[ $(uname -s) == Darwin ]] || die "このインストーラは macOS 専用です。"
 
   # 1. 依存（Homebrew の ghostscript と qpdf）。勝手には入れず、無ければ手順を示して止める
