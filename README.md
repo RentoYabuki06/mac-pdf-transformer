@@ -1,6 +1,10 @@
 # Finder PDF ツール
 
+![アーキテクチャ図：Finder → クイックアクション → pdftools.zsh → ダイアログ・Ghostscript・qpdf。インストーラがワークフローと本体を置く](docs/architecture.svg)
+
 Finder で PDF を右クリック →「クイックアクション」から、次の 3 つを実行できるようにする macOS 用のツールです。
+
+Finder のクイックアクション（Automator のワークフロー）が、選んだ PDF を処理の本体 `pdftools.zsh` に渡します。本体はダイアログで設定を聞き、圧縮と画像化を Ghostscript に、ページの操作を qpdf に任せます。
 
 | メニュー名 | できること | できるファイル |
 |---|---|---|
@@ -34,12 +38,6 @@ Finder で PDF を右クリック →「クイックアクション」から、�
 総ページ数を見ながら番号（ここでは `2,4-5`）を入力し、「抽出」を押すと、その 3 ページだけの `サンプル資料_extract.pdf` ができます。
 
 ![PDFのページを削除・抽出：ページ番号を入力して抽出するまで](docs/demo-pages.gif)
-
-## アーキテクチャ
-
-Finder のクイックアクション（Automator のワークフロー）が、選んだ PDF を処理の本体 `pdftools.zsh` に渡します。本体はダイアログで設定を聞き、圧縮と画像化を Ghostscript に、ページの操作を qpdf に任せます。
-
-![アーキテクチャ図：Finder → クイックアクション → pdftools.zsh → ダイアログ・Ghostscript・qpdf。インストーラがワークフローと本体を置く](docs/architecture.svg)
 
 ## 必要なもの
 
