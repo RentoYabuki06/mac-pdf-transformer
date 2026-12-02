@@ -1,4 +1,4 @@
-# Finder上で完結するシンプルかつ高速な右クリックPDF変換ツール（圧縮・画像化・ページ削除）
+# 【Finder上で完結】シンプルかつ高速な右クリックPDF変換ツール（圧縮・画像化・ページ削除）
 
 ![アーキテクチャ図：Finder → クイックアクション → pdftools.zsh → ダイアログ・Ghostscript・qpdf。インストーラがワークフローと本体を置く](docs/architecture.svg)
 
