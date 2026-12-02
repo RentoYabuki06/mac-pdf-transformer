@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Segoe UI', sans-serif">
+  <title>Finder PDF ツールのアーキテクチャ</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <style>
+    .card { fill: #ffffff; filter: url(#shadow); }
+    .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 13.5px; fill: #64748b; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; fill: #1e293b; }
+    .lbl { font-size: 13.5px; font-weight: 700; fill: #334155; }
+    .badge { font-size: 11.5px; font-weight: 700; fill: #64748b; }
+    .tile { font-size: 15px; font-weight: 800; }
+    .flow { stroke: #64748b; stroke-width: 2.2; fill: none; }
+    .dash { stroke: #64748b; stroke-width: 2; fill: none; stroke-dasharray: 7 6; }
+  </style>
+
+  <rect x="10" y="10" width="1260" height="740" rx="26" fill="#f1f5f9"/>
+
+  <!-- Finder -->
+  <rect class="card" x="60" y="60" width="330" height="130" rx="18"/>
+  <rect x="84" y="95" width="60" height="60" rx="14" fill="#e0f2fe"/>
+  <text class="tile" x="114" y="131" text-anchor="middle" fill="#0284c7">PDF</text>
+  <text class="title" x="162" y="112">Finder</text>
+  <text class="sub" x="162" y="137">PDF を右クリック →</text>
+  <text class="sub" x="162" y="157">「クイックアクション」</text>
+
+  <!-- Quick actions -->
+  <rect class="card" x="475" y="60" width="330" height="130" rx="18"/>
+  <rect x="741" y="72" width="50" height="22" rx="11" fill="#f1f5f9"/>
+  <text class="badge" x="766" y="87.500" text-anchor="middle">3 種類</text>
+  <rect x="499" y="95" width="60" height="60" rx="14" fill="#ede9fe"/>
+  <text class="tile" x="529" y="131" text-anchor="middle" fill="#7c3aed">QA</text>
+  <text class="title" x="577" y="112">クイックアクション</text>
+  <text class="sub" x="577" y="137">Automator のワークフロー</text>
+  <text class="mono" x="577" y="158" fill="#64748b">~/Library/Services/</text>
+
+  <!-- pdftools -->
+  <rect x="890" y="60" width="330" height="370" rx="18" fill="#ffffff" stroke="#4ade80" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="914" y="84" width="60" height="60" rx="14" fill="#dcfce7"/>
+  <text class="tile" x="944" y="120" text-anchor="middle" fill="#16a34a">zsh</text>
+  <text class="title" x="992" y="108">pdftools.zsh</text>
+  <text class="sub" x="992" y="131">処理の本体（zsh スクリプト）</text>
+
+  <rect x="914" y="170" width="282" height="44" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text class="mono" x="930" y="197">compress</text>
+  <text class="sub" x="1180" y="197" text-anchor="end">PDFを圧縮</text>
+  <rect x="914" y="224" width="282" height="44" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text class="mono" x="930" y="251">image</text>
+  <text class="sub" x="1180" y="251" text-anchor="end">PDFを画像に変換</text>
+  <rect x="914" y="278" width="282" height="44" rx="9" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text class="mono" x="930" y="305">pages</text>
+  <text class="sub" x="1180" y="305" text-anchor="end">ページを削除・抽出</text>
+  <rect x="914" y="344" width="282" height="60" rx="9" fill="#dcfce7" stroke="#86efac"/>
+  <text x="1055" y="369" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">元の PDF は変更しない</text>
+  <text x="1055" y="390" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">結果は同じフォルダに別名で保存</text>
+
+  <!-- Installer -->
+  <rect class="card" x="475" y="270" width="330" height="130" rx="18"/>
+  <rect x="691" y="282" width="100" height="22" rx="11" fill="#f1f5f9"/>
+  <text class="badge" x="741" y="297.500" text-anchor="middle">インストール時</text>
+  <rect x="499" y="305" width="60" height="60" rx="14" fill="#fef3c7"/>
+  <text class="tile" x="529" y="341" text-anchor="middle" fill="#d97706">sh</text>
+  <text class="title" x="577" y="330">インストーラ</text>
+  <text class="mono" x="577" y="356" fill="#64748b" style="font-size:11.5px">install-finder-pdf-tools.sh</text>
+
+  <!-- Dialog -->
+  <rect class="card" x="60" y="560" width="330" height="130" rx="18"/>
+  <rect x="84" y="595" width="60" height="60" rx="14" fill="#fce7f3"/>
+  <text class="tile" x="114" y="631" text-anchor="middle" fill="#db2777">AS</text>
+  <text class="title" x="162" y="612">ダイアログ</text>
+  <text class="sub" x="162" y="637">AppleScript（osascript）で</text>
+  <text class="sub" x="162" y="657">画質・形式・ページ番号を聞く</text>
+
+  <!-- Ghostscript -->
+  <rect class="card" x="475" y="560" width="330" height="130" rx="18"/>
+  <rect x="721" y="572" width="70" height="22" rx="11" fill="#f1f5f9"/>
+  <text class="badge" x="756" y="587.500" text-anchor="middle">Homebrew</text>
+  <rect x="499" y="595" width="60" height="60" rx="14" fill="#e0e7ff"/>
+  <text class="tile" x="529" y="631" text-anchor="middle" fill="#4f46e5">gs</text>
+  <text class="title" x="577" y="612">Ghostscript</text>
+  <text class="sub" x="577" y="637">PDF を作り直して圧縮する</text>
+  <text class="sub" x="577" y="657">ページを PNG / JPEG にする</text>
+
+  <!-- qpdf -->
+  <rect class="card" x="890" y="560" width="330" height="130" rx="18"/>
+  <rect x="1136" y="572" width="70" height="22" rx="11" fill="#f1f5f9"/>
+  <text class="badge" x="1171" y="587.500" text-anchor="middle">Homebrew</text>
+  <rect x="914" y="595" width="60" height="60" rx="14" fill="#ffedd5"/>
+  <text class="tile" x="944" y="631" text-anchor="middle" fill="#ea580c">qpdf</text>
+  <text class="title" x="992" y="612">qpdf</text>
+  <text class="sub" x="992" y="637">ページ数を調べる</text>
+  <text class="sub" x="992" y="657">ページを削除・抽出する</text>
+
+  <!-- runtime flow -->
+  <path class="flow" d="M396 125 H467" marker-end="url(#arrow)"/>
+  <text class="lbl" x="432" y="108" text-anchor="middle">選ぶ</text>
+  <path class="flow" d="M811 125 H882" marker-end="url(#arrow)"/>
+  <text class="lbl" x="847" y="108" text-anchor="middle">PDF を渡す</text>
+
+  <path class="flow" d="M925 438 V470 Q925 482 913 482 H237 Q225 482 225 494 V552" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="lbl" x="250" y="470">設定を聞く・結果を表示</text>
+
+  <path class="flow" d="M990 438 V508 Q990 520 978 520 H652 Q640 520 640 532 V552" marker-end="url(#arrow)"/>
+  <text class="lbl" x="665" y="542">圧縮・画像化</text>
+
+  <path class="flow" d="M1110 438 V552" marker-end="url(#arrow)"/>
+  <text class="lbl" x="1122" y="505">ページの操作</text>
+
+  <!-- install-time flow -->
+  <path class="dash" d="M640 264 V198" marker-end="url(#arrow)"/>
+  <text class="lbl" x="652" y="237">ワークフローを置く</text>
+  <path class="dash" d="M811 335 H882" marker-end="url(#arrow)"/>
+  <text class="lbl" x="847" y="318" text-anchor="middle">本体を置く</text>
+
+  <!-- legend -->
+  <path class="flow" d="M64 722 H108"/>
+  <text class="sub" x="118" y="726.500">実行するときの流れ</text>
+  <path class="dash" d="M270 722 H314"/>
+  <text class="sub" x="324" y="726.500">インストールするときの流れ</text>
+</svg>

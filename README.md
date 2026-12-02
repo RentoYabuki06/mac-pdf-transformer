@@ -35,6 +35,12 @@ Finder で PDF を右クリック →「クイックアクション」から、�
 
 ![PDFのページを削除・抽出：ページ番号を入力して抽出するまで](docs/demo-pages.gif)
 
+## アーキテクチャ
+
+Finder のクイックアクション（Automator のワークフロー）が、選んだ PDF を処理の本体 `pdftools.zsh` に渡します。本体はダイアログで設定を聞き、圧縮と画像化を Ghostscript に、ページの操作を qpdf に任せます。
+
+![アーキテクチャ図：Finder → クイックアクション → pdftools.zsh → ダイアログ・Ghostscript・qpdf。インストーラがワークフローと本体を置く](docs/architecture.svg)
+
 ## 必要なもの
 
 - macOS（確認したのは macOS 26.6.2、Apple Silicon）
